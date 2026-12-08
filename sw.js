@@ -8,7 +8,7 @@ self.addEventListener("fetch",e=>{
   const u=new URL(r.url);
   if(u.origin===location.origin&&(r.mode==="navigate"||u.pathname.endsWith("index.html"))){
     // 일정 페이지: 인터넷 되면 최신, 안 되면 저장본
-    e.respondWith(fetch(r).then(res=>{const c=res.clone();caches.open(VERSION).then(x=>x.put("index.html",c));return res}).catch(()=>caches.match("index.html")));return}
+    e.respondWith(fetch(r).then(res=>{if(!res.ok)return caches.match("index.html").then(h=>h||res);const c=res.clone();caches.open(VERSION).then(x=>x.put("index.html",c));return res}).catch(()=>caches.match("index.html")));return}
   e.respondWith(caches.match(r).then(hit=>hit||fetch(r).then(res=>{
     if(res.ok&&(u.origin===location.origin||u.host.includes("fonts.g"))){const c=res.clone();caches.open(VERSION).then(x=>x.put(r,c))}return res}).catch(()=>hit)))
 });
