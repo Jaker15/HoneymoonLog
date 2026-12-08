@@ -1,5 +1,5 @@
 // 오프라인 캐시 — 앱 파일이 바뀌면 VERSION이 바뀌어 새로 받아요
-const VERSION="hm-0fc3cca8";
+const VERSION="hm-3d11d6d2";
 const FILES=["./", "index.html", "data.json", "manifest.webmanifest", "icon-192.png", "icon-512.png", "icon-180.png", "img/d0101.webp", "img/d0102.webp", "img/d0103.webp", "img/d0104a.webp", "img/d0105.webp", "img/d0106.webp", "img/d0107.webp", "img/d1225.webp", "img/d1226a.webp", "img/d1227.webp", "img/d1228.webp", "img/d1229.webp", "img/d1230b.webp", "img/d1231.webp"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(VERSION).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()))});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==VERSION).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
